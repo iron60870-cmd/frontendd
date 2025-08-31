@@ -15,6 +15,7 @@ export default function Index() {
       <Hero />
       <WhyChooseGYF />
       <HowItWorks />
+      <Services />
       <InteractiveDemo />
       <ClientSuccess />
       <CTA />
