@@ -13,6 +13,8 @@ import {
 export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
+  const navigate = useNavigate();
+
   const navItems = [
     { name: 'Home', href: '/', isRoute: true },
     { name: 'About Us', href: '/about', isRoute: true },
