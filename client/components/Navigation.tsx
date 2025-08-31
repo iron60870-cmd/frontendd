@@ -45,8 +45,10 @@ export default function Navigation() {
             {navItems.map((item) => (
               item.name === 'Service' ? (
                 <DropdownMenu key={item.name}>
-                  <DropdownMenuTrigger className="text-lg font-manrope font-semibold text-black hover:text-coral-400 transition-colors duration-200 tracking-wide inline-flex items-center gap-1">
-                    Services <ChevronDown className="h-4 w-4" />
+                  <DropdownMenuTrigger asChild>
+                    <button type="button" className="text-lg font-manrope font-semibold text-black hover:text-coral-400 transition-colors duration-200 tracking-wide inline-flex items-center gap-1">
+                      Services <ChevronDown className="h-4 w-4" />
+                    </button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end" className="min-w-[14rem]">
                     <DropdownMenuLabel>Our Services</DropdownMenuLabel>
@@ -64,6 +66,10 @@ export default function Navigation() {
                         )}
                       </DropdownMenuItem>
                     ))}
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem asChild>
+                      <a href="#service" className="w-full">All services overview</a>
+                    </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
               ) : item.isRoute ? (
