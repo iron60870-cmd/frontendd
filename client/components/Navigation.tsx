@@ -56,21 +56,28 @@ export default function Navigation() {
                     <DropdownMenuLabel>Our Services</DropdownMenuLabel>
                     <DropdownMenuSeparator />
                     {serviceLinks.map((s) => (
-                      <DropdownMenuItem key={s.label} asChild>
-                        {s.href.startsWith('/') ? (
-                          <Link to={s.href} className="w-full">
-                            {s.label}
-                          </Link>
-                        ) : (
-                          <a href={s.href} className="w-full">
-                            {s.label}
-                          </a>
-                        )}
+                      <DropdownMenuItem
+                        key={s.label}
+                        onSelect={(e) => {
+                          e.preventDefault();
+                          if (s.href.startsWith('/')) {
+                            navigate(s.href);
+                          } else {
+                            window.location.assign(s.href);
+                          }
+                        }}
+                      >
+                        {s.label}
                       </DropdownMenuItem>
                     ))}
                     <DropdownMenuSeparator />
-                    <DropdownMenuItem asChild>
-                      <a href="#service" className="w-full">All services overview</a>
+                    <DropdownMenuItem
+                      onSelect={(e) => {
+                        e.preventDefault();
+                        window.location.assign('#service');
+                      }}
+                    >
+                      All services overview
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
